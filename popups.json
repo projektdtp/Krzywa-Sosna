@@ -10,7 +10,7 @@
     "buttonText": "",
     "closeText": "Może później",
     "openLinkInNewTab": false,
-    "isActive": true,
+    "isActive": false,
     "sortOrder": 1,
     "delayMs": 900,
     "maxWidth": 610,
