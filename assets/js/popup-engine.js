@@ -5,7 +5,7 @@
   if (!campaigns.length) return;
 
   const params = new URLSearchParams(window.location.search);
-  const previewId = params.get("ksPopupPreview");
+  const previewId = window.KS_POPUP_PREVIEW || params.get("ksPopupPreview");
   const currentPage = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
   const now = new Date();
 
@@ -89,6 +89,7 @@
   function showPopup(item, forcePreview) {
     const overlay = document.createElement("div");
     overlay.className = "popup ks-campaign-popup";
+    if (item.id === "neon-kontakt") overlay.classList.add("ks-neon");
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-label", item.name || "Komunikat");
@@ -113,17 +114,28 @@
       <div class="popup-bg" data-ks-popup-close></div>
       <div class="popup-card ks-popup-card" style="--ks-popup-width:${Math.max(280, Number(item.maxWidth || 610))}px">
         <button aria-label="Zamknij" class="popup-close" data-ks-popup-close type="button">×</button>
-        ${linkedImage}
-        ${copy}
-        <div class="popup-foot"><button data-ks-popup-close type="button">${htmlEscape(item.closeText || "Zamknij")}</button></div>
+        ${item.id === "neon-kontakt" ? `<div class="ks-vice-art"><img src="${htmlEscape(item.imageFileName || 'assets/branding/popup-vice-city-v2.png')}" alt="Krzywa Sosna. Meble na wymiar. Twoje wnętrze, Twoje zasady. Ilustrowana kuchnia na tle palm i zachodu słońca."><a class="ks-vice-contact" href="${htmlEscape(item.linkUrl || 'kontakt.html')}" aria-label="${htmlEscape(item.buttonText || 'Skontaktuj się z nami')}"></a></div>` : linkedImage + copy}
+        ${item.id === "neon-kontakt" ? '' : `<div class="popup-foot"><button data-ks-popup-close type="button">${htmlEscape(item.closeText || "Zamknij")}</button></div>`}
       </div>`;
 
+    const previousFocus = document.activeElement;
     document.body.appendChild(overlay);
+    if(item.id === "neon-kontakt") { const motion = document.createElement("script"); motion.src="assets/js/palm-motion.js"; overlay.appendChild(motion); }
+    const backgroundNodes = [...document.body.children].filter(el => el !== overlay && el.tagName !== "SCRIPT");
+    const inertStates = backgroundNodes.map(el => el.inert);
+    backgroundNodes.forEach(el => el.inert = true);
+    overlay.querySelector(".popup-close").focus({preventScroll:true});
     document.body.classList.add("ks-popup-open");
     requestAnimationFrame(() => overlay.classList.add("show"));
     if (!forcePreview) markShown(item);
 
+    let closed = false;
     function close() {
+      if (closed) return;
+      closed = true;
+      document.removeEventListener("keydown", escapeHandler);
+      backgroundNodes.forEach((el,i) => el.inert = inertStates[i]);
+      if (previousFocus && previousFocus.isConnected) previousFocus.focus({preventScroll:true});
       overlay.classList.remove("show");
       document.body.classList.remove("ks-popup-open");
       window.setTimeout(() => overlay.remove(), 180);
@@ -133,11 +145,18 @@
     overlay.querySelectorAll("a").forEach(el => el.addEventListener("click", () => {
       if (!forcePreview) markShown(item);
     }));
-    document.addEventListener("keydown", function escapeHandler(event) {
+    function escapeHandler(event) {
+      if (event.key === "Tab") {
+        const controls = [...overlay.querySelectorAll("a[href],button")];
+        const first = controls[0], last = controls[controls.length-1];
+        if(event.shiftKey && document.activeElement === first) {event.preventDefault(); last.focus();}
+        else if(!event.shiftKey && document.activeElement === last) {event.preventDefault(); first.focus();}
+      }
       if (event.key !== "Escape") return;
       document.removeEventListener("keydown", escapeHandler);
       close();
-    });
+    }
+    document.addEventListener("keydown", escapeHandler);
   }
 
   let selected = null;

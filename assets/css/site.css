@@ -1413,3 +1413,45 @@ body.realization-modal-open { overflow:hidden; }
 }
 .realization-gallery-arrow[hidden],
 .realization-thumbs[hidden] { display:none !important; }
+
+/* Krzywa Sosna: neon contact campaign */
+.ks-neon .ks-popup-card{border:1px solid #fb91cf;border-radius:22px;background:#130e23;box-shadow:0 0 50px #ee63b54d,0 35px 120px #000c;color:#fff}
+.ks-neon-scene{position:relative;height:300px;overflow:hidden;background:linear-gradient(180deg,#130c32aa,#e35c9566 65%,#140e26),url('..//img/hero-kuchnia.webp') center/cover}
+.ks-neon-label{position:absolute;top:25px;left:26px;z-index:2;font:600 10px/1.5 Arial,sans-serif;letter-spacing:2px;color:#fff}
+.ks-neon-sun{position:absolute;width:230px;height:230px;border-radius:50%;left:calc(50% - 115px);top:40px;background:linear-gradient(#ffce88,#ff75bd);box-shadow:0 0 60px #ff77b9aa;animation:ksSun 7s ease-in-out infinite alternate}
+.ks-neon-grid{position:absolute;inset:68% -50% -65%;background:linear-gradient(#ff79bf66 1px,transparent 1px),linear-gradient(90deg,#63e6ef66 1px,transparent 1px);background-size:40px 35px;transform:perspective(180px) rotateX(50deg);animation:ksGrid 5s linear infinite}
+.ks-neon-sign{position:absolute;inset:86px 20px auto;text-align:center;font:1000 italic clamp(48px,10vw,76px)/.83 Arial,sans-serif;letter-spacing:-4px;color:#fff4e7;text-shadow:4px 5px 0 #241433,-2px -2px 0 #291336,0 0 25px #ff78bd;transform:rotate(-5deg)}
+.ks-neon-sign span{display:block;margin-top:16px;letter-spacing:3px;font:700 10px/1.3 Arial,sans-serif;color:#b6fcf6}
+.ks-neon .ks-popup-copy{padding:25px 30px 10px}
+.ks-neon .ks-popup-copy h2{white-space:pre-line;font:900 clamp(29px,6vw,44px)/1 Arial,sans-serif;letter-spacing:-1px;color:#fff4eb}
+.ks-neon .ks-popup-copy p{color:#d8cde4;font-size:15px;line-height:1.5;max-width:39ch;margin:15px auto 22px}
+.ks-neon .ks-popup-cta{background:linear-gradient(110deg,#ffc58e,#ff8fce);border:0;border-radius:9px;color:#21112b;font:800 13px/1.3 Arial,sans-serif;letter-spacing:.7px;min-height:50px;padding:16px 25px;width:100%;box-shadow:0 0 24px #ff7ec52e}
+.ks-neon .ks-popup-cta:hover{filter:brightness(1.12)}
+.ks-neon .popup-foot{padding:10px 20px 20px}.ks-neon .popup-foot button{color:#d3bfdc}
+.ks-neon :focus-visible{outline:3px solid #9ffff3;outline-offset:4px}
+@keyframes ksSun{to{transform:translateY(-12px);filter:hue-rotate(18deg)}}
+@keyframes ksGrid{to{background-position:0 35px}}
+@media(max-width:480px){.ks-neon-scene{height:245px}.ks-neon-label{font-size:8px;left:18px;top:22px}.ks-neon-sign{top:83px}.ks-neon .ks-popup-copy{padding:21px 20px 9px}.ks-neon .popup-close{top:10px;right:10px}.ks-neon .ks-popup-card{max-height:calc(100dvh - 24px);width:calc(100vw - 24px)}.ks-neon .ks-popup-copy p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.ks-neon *{animation:none!important;transition:none!important}}
+
+/* Approved illustrated Vice City concept, v2 */
+.ks-neon .ks-popup-card{width:min(900px,95vw,calc((100dvh - 28px)*1.33333));max-height:calc(100dvh - 28px);border:0;border-radius:24px;overflow:hidden;background:#2d1029}
+.ks-vice-art{position:relative;overflow:hidden;line-height:0;isolation:isolate}
+.ks-vice-art img{display:block;width:100%;height:auto;max-height:none;animation:ksViceLight 8s ease-in-out infinite alternate}
+.ks-vice-contact{position:absolute;left:3%;bottom:3.6%;width:48%;height:9%;border-radius:18px;z-index:2;transition:box-shadow .2s}
+.ks-vice-contact:hover{box-shadow:0 0 25px #ffc2cf99,inset 0 0 12px #fff5}
+.ks-neon .popup-close{top:2.4%;right:1.6%;width:6.1%;height:auto;aspect-ratio:1;border:0;background:#fff0de;color:#2c0929;font-size:clamp(20px,4.5vw,43px);line-height:1;padding:0;z-index:4}
+@keyframes ksViceLight{from{filter:saturate(1) brightness(1)}to{filter:saturate(1.12) brightness(1.045)}}
+@media(max-width:480px){.ks-neon .ks-popup-card{border-radius:14px;width:calc(100vw - 20px)}.ks-vice-contact{left:2%;width:50%;bottom:2%;height:12%;min-height:44px}.ks-neon .popup-close{width:44px;min-height:44px;top:1%;right:1%;font-size:28px}}
+@media(prefers-reduced-motion:reduce){.ks-vice-art img{animation:none}}
+
+/* More visible motion, kept inside the fixed clickable frame. */
+.ks-vice-art img{transform-origin:66% 50%;animation:ksViceCamera 7s ease-in-out infinite alternate,ksViceLight 5s ease-in-out infinite alternate}
+.ks-vice-art::after{content:"";position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 40%,#ffd8a340 49%,transparent 58%);animation:ksViceSweep 6s ease-in-out infinite;pointer-events:none;z-index:1}
+@keyframes ksViceCamera{from{transform:scale(1)}to{transform:scale(1.045) translate(-.5%,-.4%)}}
+@keyframes ksViceSweep{0%{transform:translateX(-45%)}80%,100%{transform:translateX(45%)}}
+@media(prefers-reduced-motion:reduce){.ks-vice-art img,.ks-vice-art::after{animation:none}}
+
+/* Keep architectural elements fixed; move only masked palms and water. */
+.ks-vice-art img{animation:ksViceLight 5s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.ks-vice-art img{animation:none}}
