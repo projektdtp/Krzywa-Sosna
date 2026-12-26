@@ -9,7 +9,7 @@ window.KS_POPUPS = [
     "linkUrl": "https://projektdtp.pl/",
     "buttonText": "ZACZNIJ TERAZ",
     "closeText": "Może później",
-    "openLinkInNewTab": false,
+    "openLinkInNewTab": true,
     "isActive": true,
     "sortOrder": 0,
     "delayMs": 2500,
