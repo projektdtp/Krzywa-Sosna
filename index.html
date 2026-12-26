@@ -19,18 +19,18 @@
 <meta content="Meble na wymiar, kuchnie, garderoby, zabudowy RTV i meble pod skosy w województwie lubelskim." name="description"/>
 <link href="assets/css/site.css?v=20261226_dtp" rel="stylesheet"/>
 <style id="dtp-promo-style">
-.dtp-promo{position:relative;display:grid;grid-template-columns: minmax(0,1.35fr) minmax(220px,.65fr);align-items:center;gap:clamp(18px,4vw,48px);margin:24px 0 42px;padding:clamp(22px,4vw,42px);border:1px solid #9a7946;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 85% 50%,#3b3121 0,transparent 58%),linear-gradient(115deg,#18140f,#292016);color:#fff7e8;box-shadow:0 12px 35px #0005}
-.dtp-promo-copy{min-width:0;position:relative;z-index:1}.dtp-kicker{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#e3c28a;margin-bottom:12px}
-.dtp-badge{display:inline-block;padding:4px 8px;border:1px solid #b78d50;border-radius:999px;color:#fce0ac;letter-spacing:.07em}
-.dtp-promo h2{color:#fff7e8!important;font-size:clamp(25px,3.8vw,43px);line-height:1.13;letter-spacing:-.03em;margin:0 0 12px}
-.dtp-promo p{font-size:clamp(14px,1.7vw,17px);color:#ddcdb6;line-height:1.6;margin:0 0 20px;max-width:57ch}
-.dtp-promo-link{display:inline-flex!important;align-items:center;justify-content:center;gap:12px;padding:13px 20px;max-width:100%;border-radius:11px;background:linear-gradient(120deg,#f3d9a5,#c39350);color:#211810!important;font-weight:800;text-decoration:none!important;box-shadow:0 7px 21px #0005;transition:filter .2s,transform .2s;text-align:center;line-height:1.3}
-.dtp-promo-link:hover{filter:brightness(1.13);transform:translateY(-2px)}.dtp-promo-link:focus-visible{outline:2px solid #fff;outline-offset:4px}.dtp-promo-link svg{width:20px;height:20px;flex-shrink:0}
-.dtp-promo-visual{display:flex;flex-direction:column;align-items:center;gap:13px;position:relative;min-width:0}
-.dtp-promo-visual>svg{width:100%;max-width:280px;height:auto;filter:drop-shadow(0 12px 12px #0008)}
-.dtp-promo-brand{font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:#e3c28a;text-align:center;font-size:12px}
-@media(max-width:680px){.dtp-promo{grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 18px;margin:18px 0 32px}.dtp-promo-visual{display:none}.dtp-promo-link{display:flex!important;width:100%;box-sizing:border-box}.dtp-promo h2{font-size:29px}}
-@media(prefers-reduced-motion:reduce){.dtp-promo-link{transition:none}}
+.dtp-ribbon{position:relative;width:100%;isolation:isolate;overflow:hidden;border-block:1px solid #d5ab7366;background:linear-gradient(112deg,#061e24 0%,#0a3b42 62%,#263b49 100%);color:#fff7e8}
+.dtp-ribbon:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 58%,#e6784f29 78%,#9f99dc52 100%),linear-gradient(166deg,transparent 70%,#dfb76b55 70.2%,transparent 71%);pointer-events:none}
+.dtp-ribbon-inner{width:min(1220px,calc(100% - 34px));margin:auto;min-height:76px;padding:10px 0;display:grid;grid-template-columns:48px minmax(0,1.35fr) minmax(0,.8fr) auto;align-items:center;gap:14px;box-sizing:border-box}
+.dtp-ribbon-mark{width:44px;height:44px;display:grid;place-items:center;border-radius:9px;background:#f8f5ed;box-shadow:0 3px 14px #0005}.dtp-ribbon-mark svg{width:36px;height:36px}
+.dtp-ribbon-copy{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.dtp-ribbon-kicker{color:#f3c87e;font-size:10px;letter-spacing:.14em;font-weight:800;text-transform:uppercase;line-height:1.2}
+.dtp-ribbon-title{font:500 clamp(20px,2.2vw,29px)/1.1 Georgia,serif;color:#fff4de;letter-spacing:-.02em;margin:0}
+.dtp-ribbon-note{font-size:clamp(12px,1.15vw,15px);line-height:1.35;color:#e3e1d8;max-width:29ch}
+.dtp-ribbon-link{display:inline-flex!important;align-items:center;justify-content:center;gap:9px;padding:11px 20px;min-height:44px;box-sizing:border-box;border-radius:9px;background:linear-gradient(115deg,#f3d9a5,#d2a35f);color:#18140e!important;font-size:12px;font-weight:850;letter-spacing:.12em;text-decoration:none!important;white-space:nowrap;box-shadow:0 5px 16px #0004}
+.dtp-ribbon-link:hover{filter:brightness(1.13)}.dtp-ribbon-link:focus-visible{outline:2px solid #fff;outline-offset:3px}.dtp-ribbon-link svg{width:19px;height:19px;flex-shrink:0}
+@media(max-width:850px){.dtp-ribbon-inner{grid-template-columns:40px minmax(0,1fr) auto;min-height:68px;gap:10px}.dtp-ribbon-mark{width:39px;height:39px}.dtp-ribbon-mark svg{width:31px;height:31px}.dtp-ribbon-note{display:none}}
+@media(max-width:480px){.dtp-ribbon-inner{width:calc(100% - 24px);grid-template-columns:minmax(0,1fr) auto;min-height:67px;padding:9px 0;gap:8px}.dtp-ribbon-mark{display:none}.dtp-ribbon-kicker{font-size:9px;letter-spacing:.08em}.dtp-ribbon-title{font-size:18px;line-height:1.15}.dtp-ribbon-link{padding:10px 11px;font-size:10px;min-height:42px;letter-spacing:.07em;gap:4px}.dtp-ribbon-link svg{width:15px;height:15px}}
 </style>
 </head>
 <body>
@@ -42,6 +42,14 @@
 <nav aria-label="Menu główne" class="desktop-nav"><a class="active" href="index.html">Start</a><a href="realizacje.html">Realizacje</a><a href="o-nas.html">O nas i proces</a><a href="wycena.html">Wycena</a><a href="krzywa_sosna_sklep.html">Sklep</a><a href="kontakt.html">Kontakt</a></nav>
 </div>
 </header>
+<aside class="dtp-ribbon" aria-label="Bezp&#322;atny kreator mebli 3D">
+ <div class="dtp-ribbon-inner">
+  <span class="dtp-ribbon-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon fill="#415B4A" points="9,28 33,14 33,79 9,93"/><polygon fill="#A88150" points="39,18 62,30 62,90 39,79"/><polygon fill="#415B4A" points="69,30 92,16 92,81 69,94"/><polygon fill="#415B4A" points="9,28 33,14 39,18 33,22 9,36"/><polygon fill="#415B4A" points="69,30 92,16 92,24 69,38"/><polygon fill="#F8F5ED" points="52,55 57,57 57,63 52,61"/></svg></span>
+  <div class="dtp-ribbon-copy"><span class="dtp-ribbon-kicker">DOM TWOICH POMYS&#321;&Oacute;W &middot; BEZP&#321;ATNY KREATOR 3D</span><strong class="dtp-ribbon-title">Zaprojektuj swoj&#261; szaf&#281; w 3D</strong></div>
+  <span class="dtp-ribbon-note">Wymiary, kolory i wyposa&#380;enie. Bez rejestracji.</span>
+  <a class="dtp-ribbon-link" href="https://projektdtp.pl/" referrerpolicy="origin">ZACZNIJ TERAZ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+ </div>
+</aside>
 <main class="page"><div class="shell">
 <section class="hero reveal">
 <div class="hero-copy">
@@ -54,31 +62,6 @@
 </div>
 </div>
 <div class="hero-media"><img alt="Nowoczesna kuchnia na wymiar" data-content-image-key="index.image.001" src="assets/img/hero-kuchnia.webp" decoding="async" loading="eager" fetchpriority="high"/></div>
-<div class="hero-chip"><strong><span data-content-key="index.text.007">Krótka droga do decyzji</span></strong><span><span data-content-key="index.text.008">Wybierz temat zamiast przewijać jedną bardzo długą stronę.</span></span></div>
-</section>
-<section class="dtp-promo" aria-labelledby="dtp-promo-title">
- <div class="dtp-promo-copy">
-  <div class="dtp-kicker"><span class="dtp-badge">NOWO&#346;&#262;</span> DOM TWOICH POMYS&#321;&Oacute;W</div>
-  <h2 id="dtp-promo-title">Twoja szafa. Tw&oacute;j projekt.</h2>
-  <p>Wybierz wymiary, kolory i wyposa&#380;enie, zobacz efekt w 3D i prze&#347;lij nam zapytanie. Zaprojektuj mebel na wymiar samodzielnie, bezp&#322;atnie i bez rejestracji.</p>
-  <a class="dtp-promo-link" href="https://projektdtp.pl/" referrerpolicy="origin">Zaprojektuj sw&oacute;j mebel w 3D <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
- </div>
- <div class="dtp-promo-visual" aria-hidden="true">
-  <svg viewBox="0 0 280 186" xmlns="http://www.w3.org/2000/svg" fill="none">
-   <rect x="18" y="12" width="244" height="152" rx="14" fill="#14110d" stroke="#b48b50"/>
-   <rect x="28" y="22" width="224" height="132" rx="8" fill="#eee7da"/>
-   <path d="M42 137H239M50 140V44M66 140V44M82 140V44M98 140V44M114 140V44M130 140V44M146 140V44M162 140V44M178 140V44M194 140V44M210 140V44M226 140V44" stroke="#ddd3c1" stroke-width=".6"/>
-   <path d="M43 40H237M43 56H237M43 72H237M43 88H237M43 104H237M43 120H237" stroke="#ddd3c1" stroke-width=".6"/>
-   <rect x="28" y="22" width="224" height="19" rx="8" fill="#415b4a"/><circle cx="39" cy="31" r="2" fill="#d7bd97"/><circle cx="46" cy="31" r="2" fill="#d7bd97"/><circle cx="53" cy="31" r="2" fill="#d7bd97"/>
-   <rect x="38" y="47" width="41" height="86" rx="4" fill="#faf7ef" stroke="#d6c9b0"/><path d="M44 57h28M44 66h20M44 80h28M44 89h19M44 103h28M44 113h20" stroke="#a48c64" stroke-width="2" stroke-linecap="round"/>
-   <path d="M100 55l20-12 94 0-19 12z" fill="#b99b6b" stroke="#65563d"/><path d="M195 55l19-12v76l-19 15z" fill="#a28150" stroke="#65563d"/>
-   <rect x="100" y="55" width="95" height="79" fill="#d7c39e" stroke="#65563d"/><rect x="105" y="60" width="41" height="64" fill="#879b86" stroke="#536453"/><rect x="150" y="60" width="40" height="64" fill="#ece3ce" stroke="#726548"/><path d="M150 80h40M150 100h40M150 116h40" stroke="#726548"/><path d="M143 90v10" stroke="#d8c6a4" stroke-width="2"/><rect x="103" y="126" width="88" height="5" fill="#6a5a43"/>
-   <path d="M104 146h86m-86-3v6m86-6v6" stroke="#a18455" stroke-width="1"/><path d="M229 52v82m-3-82h6m-6 82h6" stroke="#a18455" stroke-width="1"/>
-   <path d="M12 164h256l-12 10H24z" fill="#927040" stroke="#c5a36d"/><path d="M118 165h44" stroke="#d8bb81" stroke-width="2"/>
-   <g transform="translate(214 119) scale(.43)"><rect x="-7" y="-7" width="112" height="112" rx="20" fill="#f8f5ed" stroke="#c6a16c" stroke-width="3"/><polygon fill="#415B4A" points="9,28 33,14 33,79 9,93"/><polygon fill="#A88150" points="39,18 62,30 62,90 39,79"/><polygon fill="#415B4A" points="69,30 92,16 92,81 69,94"/><polygon fill="#415B4A" points="9,28 33,14 39,18 33,22 9,36"/><polygon fill="#415B4A" points="69,30 92,16 92,24 69,38"/><polygon fill="#F8F5ED" points="52,55 57,57 57,63 52,61"/></g>
-  </svg>
-  <span class="dtp-promo-brand">projektDTP.pl &nbsp; &middot; &nbsp; KREATOR 3D</span>
- </div>
 </section>
 <section class="section">
 <div class="section-head"><div><div class="eyebrow"><span data-content-key="index.text.009">Wybierz temat</span></div><h2><span data-content-key="index.text.010">Najważniejsze funkcje w jednym miejscu</span></h2></div><p><span data-content-key="index.text.011">Strona działa teraz bardziej jak aplikacja. Otwierasz tylko to, czego aktualnie potrzebujesz.</span></p></div>
