@@ -89,12 +89,13 @@
   function showPopup(item, forcePreview) {
     const overlay = document.createElement("div");
     overlay.className = "popup ks-campaign-popup";
+    if (item.id === "dtp-kreator-3d") overlay.classList.add("ks-dtp");
     if (item.id === "neon-kontakt") overlay.classList.add("ks-neon");
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-label", item.name || "Komunikat");
 
-    const target = item.openLinkInNewTab ? ' target="_blank" rel="noopener"' : "";
+    const target = (item.openLinkInNewTab ? ' target="_blank" rel="noopener"' : "") + (item.id === "dtp-kreator-3d" ? ' referrerpolicy="origin"' : "");
     const image = item.imageFileName
       ? `<img src="${htmlEscape(item.imageFileName)}" alt="${htmlEscape(item.imageAlt || item.name)}">`
       : "";

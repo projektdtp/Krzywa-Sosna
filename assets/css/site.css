@@ -1455,3 +1455,13 @@ body.realization-modal-open { overflow:hidden; }
 /* Keep architectural elements fixed; move only masked palms and water. */
 .ks-vice-art img{animation:ksViceLight 5s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){.ks-vice-art img{animation:none}}
+
+/* DTP popup: readable CTA and scroll-safe layout on phones */
+.ks-dtp .ks-popup-card{width:min(760px,94vw,calc((100dvh - 154px)*1.5));max-height:calc(100dvh - 20px);border:1px solid #d5ab73;border-radius:20px;background:#08282e;overflow:auto;box-shadow:0 24px 80px #000b}
+.ks-dtp .ks-popup-image-link img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;background:#08282e}
+.ks-dtp .ks-popup-copy{padding:12px 20px 4px;background:linear-gradient(110deg,#08282e,#15383c)}
+.ks-dtp .ks-popup-cta{min-height:48px;width:min(360px,100%);background:linear-gradient(110deg,#f3d9a5,#d2a35f);border:1px solid #fff0c0;color:#17120e;font-weight:850;font-size:15px;letter-spacing:.13em;border-radius:10px;box-shadow:0 8px 20px #0005}
+.ks-dtp .popup-close{background:#09272dcf;border-color:#e8c793;color:#fff;top:10px;right:10px}
+.ks-dtp .popup-foot{padding:2px 8px 5px;border:0;background:#08282e}
+.ks-dtp .popup-foot button{color:#e6d6be;min-height:34px}
+@media(max-width:600px){.ks-dtp .ks-popup-card{width:calc(100vw - 20px);border-radius:14px}.ks-dtp .ks-popup-copy{padding:10px 12px 2px}.ks-dtp .popup-close{width:39px;height:39px;top:6px;right:6px}.ks-dtp .ks-popup-cta{width:100%;min-height:48px}}
